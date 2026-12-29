@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Grand Hotel GP</title>
+<meta name="claude:search" content="Game balap kendaraan hotel 3D di browser bertema perhotelan, bergaya sinematik semi-realistis dengan cahaya sore, malam, hujan, jalan basah memantul, dan blur kecepatan. Pemain mengubah nama, nomor, departemen, karakter, seragam, dan kendaraannya, mengumpulkan koin dan koper gaya, lalu balapan melawan tujuh departemen di empat lokasi. Hotel department cart racing game with garage customization, items, drift, missions, keyboard and touch controls.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Balapan antar departemen hotel di browser. Pilih kendaraan khas departemenmu, kumpulkan gaya, dan juarai Piala GM.">
+<meta property="og:title" content="Grand Hotel GP">
+<meta property="og:description" content="Balapan antar departemen hotel, langsung main di browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nicoswiratama.github.io/grand-hotel-gp/">
+<meta property="og:image" content="https://nicoswiratama.github.io/grand-hotel-gp/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23b01020'/%3E%3Cpath d='M6 22a10 10 0 0 1 20 0zM5 24h22M16 12V9' fill='%23e2ac42' stroke='%23e2ac42' stroke-width='2.500'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<canvas id="c" aria-label="Arena balap 3D"></canvas>
+<div id="err">Menyiapkan hotel…</div>
+<section id="menu" hidden>
+  <div id="top"><h1>Grand Hotel GP</h1></div>
+  <div id="panel">
+    <div id="bar"><div id="tabs"><button data-t="race">Balapan</button><button data-t="gar">Garasi</button><button data-t="mis">Misi</button></div><span id="coins" aria-label="Koin"></span><button class="ic snd" aria-label="Suara"></button></div>
+    <div id="body"></div>
+    <div id="foot"><button class="go" id="buy" hidden></button><button class="go" id="start">Mulai balapan</button></div>
+  </div>
+</section>
+<section id="hud" hidden>
+  <div id="tl"><div id="slot"></div><div><div class="d" id="lap"></div><div class="d" id="time"></div><div id="rc"></div><div id="iname"></div></div></div>
+  <div id="tr"><div><button class="ic" id="bh" aria-label="Klakson"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4M12 5V3"/></svg></button><button class="ic" id="bc" aria-label="Ganti kamera"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/></svg></button><button class="ic snd" aria-label="Suara"></button><button class="ic" id="bp" aria-label="Jeda"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div><canvas id="map" width="300" height="300"></canvas></div>
+  <div class="d" id="pos"></div><div class="d" id="spd"></div><div id="cw"><div id="chg"></div></div>
+  <div class="d" id="msg"></div><div class="d" id="count"></div><div id="cap"></div>
+  <div id="pad"><button id="bl" aria-label="Kiri"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><button id="br" aria-label="Kanan"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button><button id="bd">Drift</button><button id="bi">Item</button></div>
+</section>
+<section class="dlg" id="pause" hidden><div><h2>Istirahat dulu</h2><p>Tahan drift sampai percikan berubah oranye, lalu lepas untuk turbo. Bel emas memberi item, koper ungu memberi gaya baru.</p><div class="btns"><button class="go" id="resume">Lanjut</button><button class="alt" id="again">Ulangi</button><button class="alt" id="quit">Ke menu</button></div></div></section>
+<section class="dlg" id="res" hidden><div><h2 id="rt"></h2><ol id="rl"></ol><p id="rb"></p><div class="btns"><button class="go" id="rn"></button><button class="alt" id="rq">Ke menu</button></div></div></section>
+<div id="load" hidden><div class="d" id="loadn"></div><p>Menata lintasan…</p></div>
+<div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script>if(!window.THREE)document.getElementById('err').textContent='Mesin 3D gagal dimuat. Periksa koneksi internet lalu muat ulang halaman.'</script>
+<script src="js/engine.js?v=1"></script>
+<script src="js/post.js?v=1"></script>
+<script src="js/people.js?v=1"></script>
+<script src="js/world.js?v=1"></script>
+<script src="js/game.js?v=1"></script>
+</body>
+</html>
